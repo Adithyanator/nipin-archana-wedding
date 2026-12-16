@@ -24,7 +24,7 @@ Export square WebP photos around 800 × 800 pixels. Replace the files below, kee
 | Event | File |
 | --- | --- |
 | Thalikkettu | `assets/guruvayoor.webp` |
-| Marriage function | `assets/kadeeja-kastle.webp` |
+| Marriage function | `assets/kadeeja-castle.webp` |
 | Reception | `assets/grace.webp` |
 
 For natural photo color, add `class="photo"` to the corresponding image tag in `index.html`. For instance, the first tag becomes `<img class="photo" src="assets/guruvayoor.webp" alt="">`. The empty alt text is intentional as the venue is named immediately beside the image. To use JPEG images instead, adjust the corresponding filenames and extensions in `index.html`.

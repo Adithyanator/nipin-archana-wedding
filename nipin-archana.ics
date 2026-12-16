@@ -4,14 +4,14 @@ PRODID:-//Nipin and Archana//Wedding//EN
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:nipin-archana-20270116@wedding.invalid
-DTSTAMP:20261216T100000Z
-SEQUENCE:1
+DTSTAMP:20261216T180427Z
+SEQUENCE:2
 DTSTART:20270116T003000Z
 DTEND:20270116T143000Z
 SUMMARY:Nipin and Archana’s wedding
 LOCATION:Kerala\, India
 DESCRIPTION:Thalikkettu at 6:00 AM at Sree Krishna Temple\, Guruvayoor.\n
- Marriage function 10:30–11:30 AM at Kadeeja Kastle Auditorium\,
+ Marriage function 10:30–11:30 AM at Kadeeja Castle Auditorium\,
   Ayilakkad\, Edappal.\nReception 5–8 PM at Grace Convention Centre\,
   Krishnappadi\, Nellaya. All times in India Standard Time.
 END:VEVENT
