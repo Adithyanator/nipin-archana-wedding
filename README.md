@@ -33,6 +33,8 @@ For natural photo color, add `class="photo"` to the corresponding image tag in `
 
 Tap the closed doors to open them. Tap the page or use the bottom controls to continue. Use the left arrow for the previous screen. After the family details, the Cherpulassery and Edappal painting appears automatically on the next tap. Tap the painting to see the wedding celebrations, or swipe right to go back. The circular arrow on the last page replays the invitation. The site supports keyboard arrows and the device’s reduced motion setting.
 
+Opening the doors starts “Ambalappuzhe (Violin Version)” by Nikhil Neelakandan and Antony Jos. It loops across pages. Use the speaker in the top right to pause or resume the music. Closing the doors rewinds the track and preserves your sound preference.
+
 ## Artwork and fonts
 
 The event illustrations are placeholders. The hometown painting is a symbolic collage, with reference credits in `assets/hometowns-credits.txt`. The Malayalam title in `assets/makarathil.svg` is a vector drawing traced from the supplied card photograph. The remaining artwork was generated for this invitation using the supplied design and portrait references.

@@ -6,6 +6,8 @@
   const openButton = entry.querySelector('.open');
   const screens = Array.from(root.querySelectorAll('.page'));
   const controls = root.querySelector('nav');
+  const music = $('music');
+  const sound = $('sound');
   const journey = root.querySelector('.journey');
   const clock = root.querySelector('.clock');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -15,6 +17,26 @@
   let page = 0;
   let busy = false;
   let pointer;
+
+  // Keep one track across all pages and remember the guest's choice on replay.
+  let musicEnabled = true;
+  music.volume = .45;
+  function updateSound() {
+    const playing = !music.paused && !music.error;
+    sound.classList.toggle('playing', playing);
+    sound.setAttribute('aria-label', playing ? 'Pause music' : 'Play music');
+  }
+  function syncMusic() {
+    if (!page || !musicEnabled || document.hidden) music.pause();
+    else if (music.paused) music.play().catch(updateSound);
+  }
+  for (const event of ['play', 'pause', 'error']) music.addEventListener(event, updateSound);
+  document.addEventListener('visibilitychange', syncMusic);
+  sound.addEventListener('click', e => {
+    e.stopPropagation();
+    musicEnabled = music.paused;
+    syncMusic();
+  });
 
   // Stagger petals across both margins so they frame the text and faces.
   function scatter(container, count, petals = false) {
@@ -61,6 +83,7 @@
   tick();
 
   function refreshControls() {
+    sound.hidden = !page;
     controls.hidden = !page || screens[page - 1] === journey;
     controls.classList.toggle('closing-credit', page === screens.length);
     nextLabel.textContent = page === screens.length ? 'Replay' : 'Tap to continue';
@@ -90,6 +113,8 @@
     });
     let delay = 715;
     if (old === 0) {
+      // Mobile browsers need play() in the opening gesture, before any animation delay.
+      syncMusic();
       root.classList.add('opening');
       entry.classList.add('moving');
       openButton.disabled = true;
@@ -97,6 +122,8 @@
       entry.classList.add('opened');
       delay = 2260;
     } else if (!page) {
+      syncMusic();
+      music.currentTime = 0;
       entry.hidden = false;
       entry.classList.add('closing');
       void entry.offsetWidth;
