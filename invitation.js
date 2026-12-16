@@ -9,7 +9,6 @@
   const controls = root.querySelector('nav');
   const music = $('music');
   const sound = $('sound');
-  const journey = root.querySelector('.journey');
   const clock = root.querySelector('.clock');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const names = ['Open invitation', ...screens.map(s => s.getAttribute('aria-label'))];
@@ -85,7 +84,6 @@
 
   function refreshControls() {
     controls.hidden = sound.hidden = !page;
-    controls.classList.toggle('over-painting', screens[page - 1] === journey);
     controls.classList.toggle('closing-credit', page === screens.length);
     nextLabel.textContent = page === screens.length ? 'Replay' : 'Tap to continue';
     nextIcon.setAttribute('href', page === screens.length ? '#again' : '#arrow');
