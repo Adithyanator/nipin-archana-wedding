@@ -197,6 +197,13 @@ img{display:block;pointer-events:none;-webkit-user-drag:none}
 .clock{background:#fff0d8}
 .clock .backdrop{background-image:linear-gradient(#f2c58b0a,#fff6e278 34%,#fff4d692 64%,#e89f352b),url(assets/thanks.webp);background-size:100% 100%,100% 270%;background-position:0 0}
 .clock .halo{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+/* Keep the soft center fixed behind the figures while the gold pattern turns. */
+.mandala{position:absolute;left:50%;top:22.4%;width:min(78rem,37.8vh);width:min(78rem,37.8dvh);aspect-ratio:1;
+ transform:translate(-50%,-50%);opacity:.46;
+ -webkit-mask-image:radial-gradient(ellipse 31% 58% at 50% 50%,transparent 36%,#000 93%);
+ mask-image:radial-gradient(ellipse 31% 58% at 50% 50%,transparent 36%,#000 93%)}
+.mandala::before{position:absolute;content:"";inset:0;background:url(assets/mandala.svg) center/contain no-repeat;animation:orbit 155s linear infinite}
+@keyframes orbit{to{transform:rotate(360deg)}}
 .halo::after{content:"";position:absolute;top:108%;left:50%;width:116rem;height:116rem;
  background:url(assets/mandala.svg) center/contain no-repeat;opacity:.46;transform:translate(-50%,-50%);animation:spin 140s linear infinite reverse}
 @keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
