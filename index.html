@@ -13,7 +13,7 @@
   <link rel="icon" href="assets/lotus.svg" type="image/svg+xml">
   <link rel="preload" href="assets/doors.webp" as="image" fetchpriority="high">
   <link rel="preload" href="assets/couple.webp" as="image">
-  <link rel="preload" href="fonts/nupuram.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/makarathil.svg" as="image">
   <link rel="stylesheet" href="invitation.css">
   <script src="invitation.js" defer></script>
 </head>
@@ -44,22 +44,10 @@
     <section class="page portrait" id="portrait" aria-label="Nipin and Archana" inert>
       <img class="backdrop" src="assets/couple.webp" alt="Nipin and Archana smiling by the Kerala backwaters">
       <div class="words" lang="ml">
-        <h1><span>മകരത്തിൽ</span><strong>താലിക്കെട്ട്</strong></h1>
-        <svg class="thali" viewBox="0 0 320 47" aria-hidden="true">
-          <defs>
-            <linearGradient id="leaf"><stop stop-color="#72922c"/><stop offset=".55" stop-color="#a89d29"/><stop offset="1" stop-color="#386441"/></linearGradient>
-            <linearGradient id="gold"><stop stop-color="#88541d"/><stop offset=".4" stop-color="#f6ca59"/><stop offset=".7" stop-color="#bc731d"/><stop offset="1" stop-color="#82450c"/></linearGradient>
-          </defs>
-          <g fill="url(#leaf)">
-            <path d="M158 18C99 17 43 8 19 19C-4 31 31 38 49 20C33 31 3 31 21 21C39 11 112 22 158 18M161 18C201 14 284 21 301 9C314-1 293-3 286 7C291 4 302 2 300 6C293 17 198 10 161 18"/>
-            <path d="M278 13Q293 13 294 26Q281 22 278 13M267 14Q276 12 281 4Q269 3 267 14"/>
-          </g>
-          <path d="M80 14Q160 35 244 16M113 18Q160 33 208 17" fill="none" stroke="#b7812a" stroke-width="1"/>
-          <g fill="url(#gold)" stroke="#9d6415" stroke-width=".6"><circle cx="148" cy="25" r="2.2"/><circle cx="172" cy="25" r="2.2"/>
-            <path d="M153 23h14v5h-14zM155 28Q160 23 165 28C165 35 171 34 160 43C149 34 155 35 155 28Z"/>
-          </g>
-          <circle cx="160" cy="33" r="2" fill="#a92817"/>
-        </svg>
+        <h1>
+          <span class="sr">മകരത്തിൽ താലിക്കെട്ട്</span>
+          <img src="assets/makarathil.svg" alt="" width="1165" height="555">
+        </h1>
         <p>നിപിൻ <span>&amp;</span> അർച്ചന</p>
       </div>
     </section>
@@ -70,19 +58,24 @@
         <h2 class="small-caps">The wedding ceremony of</h2>
         <div class="family-person">
           <h3 class="script">Nipin</h3>
-          <p>Son of Mr. Balakrishnan <span>&amp;</span><br>Mrs. Valsala Balakrishnan</p>
+          <p>S/O Mr. Balakrishnan <span>&amp;</span><br>Mrs. Valsala Balakrishnan</p>
           <address>Balu Nivas, Kalakkunnath (H), Pengattiri<br>Nellaya P.O., Palakkad</address>
         </div>
         <div class="with script">with</div>
         <div class="family-person">
           <h3 class="script">Archana</h3>
-          <p>Daughter of Mr. Haridasan N <span>&amp;</span><br>Mrs. Sreeja Haridasan</p>
+          <p>D/O Mr. Haridasan <span>&amp;</span><br>Mrs. Sreejaya Haridasan</p>
           <address>Nellikkal House, Pookkarathara<br>Kololamba P.O., Edappal, Malappuram</address>
         </div>
-        <button type="button" class="homes" id="hometowns" aria-haspopup="dialog">
-          <svg class="icon"><use href="#pin"/></svg>Our hometowns
-        </button>
       </div>
+    </section>
+
+    <section class="page journey paper" aria-label="Cherpulassery and Edappal" hidden inert>
+      <div class="painting">
+        <img src="assets/hometowns.webp" alt="Cherpulassery, Palakkad, and Edappal, Malappuram. Watercolors of Varikkasseri Mana, Ayyappankavu, Sukapuram Sree Dakshinamoorthy Temple and the lamps at Thirunavaya.">
+        <div class="pulse" aria-hidden="true"></div>
+      </div>
+      <button class="sr" type="button" aria-label="Continue to wedding celebrations"></button>
     </section>
 
     <section class="page events paper" aria-label="Wedding celebrations" hidden inert>
@@ -99,6 +92,7 @@
             <div><h3>Thalikkettu</h3>
               <strong>Sree Krishna Temple</strong>
               <address>Guruvayoor, Thrissur</address>
+              <p><time datetime="2027-01-16T06:00:00+05:30">6:00 AM</time></p>
               <a href="https://www.google.com/maps/search/?api=1&amp;query=Guruvayur+Sree+Krishna+Temple+Kerala" target="_blank" rel="noopener noreferrer" aria-label="Find Guruvayoor Sree Krishna Temple on the map"><svg class="icon"><use href="#pin"/></svg>View map</a>
             </div>
           </li>
@@ -127,8 +121,8 @@
     <section class="page clock paper" aria-label="Countdown to the wedding" hidden inert>
       <div class="backdrop"></div>
       <div class="halo" aria-hidden="true"></div>
+      <div class="devotion"><img src="assets/k-r.webp" alt="Radha and Krishna"></div>
       <div class="clock-inner reveal">
-        <div class="light"><img src="assets/uruli.webp" alt=""></div>
         <h2 class="script" id="clock-heading">Until we wed</h2>
         <svg class="divider"><use href="#flourish"/></svg>
         <div class="digits" role="timer" aria-label="Time remaining">
@@ -146,11 +140,11 @@
     </section>
 
     <section class="page thanks paper" aria-label="Thank you and blessings" hidden inert>
-      <img class="backdrop" src="assets/thanks.webp" alt="A watercolor of a married couple holding hands by a river at sunset">
+      <img class="backdrop" src="assets/thanks.webp" alt="Nipin in a white mundu and Archana in a red silk sari, holding hands by the river at sunset">
       <div class="thanks-inner reveal">
         <h2 class="script">Thank You</h2>
         <svg class="divider"><use href="#flourish"/></svg>
-        <p>As we begin our life together,<br>we ask for your blessings.<br>We can’t wait to celebrate with you.</p>
+        <p class="message"><span>Your presence and blessings will make our day complete.</span> <span>Thank you for being part of our story.</span></p>
         <p class="signature">With love,<br><span>Nipin &amp; Archana</span></p>
       </div>
     </section>
@@ -170,15 +164,10 @@
     </div>
     <nav class="controls" aria-label="Invitation pages" hidden>
       <button type="button" id="back" aria-label="Previous page"><svg class="icon"><use href="#arrow"/></svg></button>
+      <span class="credit">Made By Adithyan</span>
       <button type="button" id="next"><span>Tap to continue</span><svg class="icon"><use href="#arrow"/></svg></button>
     </nav>
     <span id="status" class="sr" role="status"></span>
-    <dialog id="locations" aria-label="Our hometowns">
-      <img src="assets/hometowns.webp" alt="Cherpulassery, Palakkad, and Edappal, Malappuram. Watercolors of Varikkasseri Mana, Ayyappankavu, Sukapuram Sree Dakshinamoorthy Temple and the lamps at Thirunavaya.">
-      <button type="button" id="close" aria-label="Return to our families" autofocus>
-        <svg class="icon" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg>
-      </button>
-    </dialog>
   </main>
 </body>
 </html>

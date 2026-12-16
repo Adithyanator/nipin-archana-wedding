@@ -6,7 +6,8 @@
   const openButton = entry.querySelector('.open');
   const screens = Array.from(root.querySelectorAll('.page'));
   const controls = root.querySelector('nav');
-  const dialog = $('locations');
+  const journey = root.querySelector('.journey');
+  const clock = root.querySelector('.clock');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const names = ['Open invitation', ...screens.map(s => s.getAttribute('aria-label'))];
   const nextLabel = $('next').querySelector('span');
@@ -15,21 +16,25 @@
   let busy = false;
   let pointer;
 
-  // Only a few moving accents, placed away from the portrait and names.
+  // Stagger petals across both margins so they frame the text and faces.
   function scatter(container, count, petals = false) {
+    const fragment = document.createDocumentFragment();
     for (let i = 0; i < count; i++) {
       const mote = document.createElement('i');
-      const x = petals ? Math.random() * 17 + (i % 2 ? 82 : 0) : Math.random() * 100;
+      const inset = 1 + Math.random() * 15;
+      const x = petals ? (i % 2 ? 98 - inset : inset) : Math.random() * 100;
+      const duration = petals ? 7 + Math.random() * 6 : 6 + Math.random() * 10;
       mote.style.setProperty('--x', x + '%');
-      mote.style.setProperty('--s', (Math.random() + 0.45) * (petals ? 1.8 : .6) + 'rem');
-      mote.style.setProperty('--dx', (Math.random() * 12 - 6) + 'rem');
-      mote.style.setProperty('--t', (-Math.random() * 23) + 's');
-      mote.style.setProperty('--d', (Math.random() * 10 + (petals ? 11 : 6)) + 's');
-      container.append(mote);
+      mote.style.setProperty('--s', (petals ? 1.25 + Math.random() * 1.95 : .27 + Math.random() * .6) + 'rem');
+      mote.style.setProperty('--dx', (Math.random() * 10 - 5) + 'rem');
+      mote.style.setProperty('--t', -(i + Math.random()) / count * duration + 's');
+      mote.style.setProperty('--d', duration + 's');
+      fragment.append(mote);
     }
+    container.append(fragment);
   }
   scatter(root.querySelector('.dust'), 24);
-  scatter(root.querySelector('.petals'), 10, true);
+  scatter(root.querySelector('.petals'), 34, true);
   scatter(root.querySelector('.halo'), 13);
 
   // The explicit offset keeps the countdown correct outside India.
@@ -44,10 +49,10 @@
       const text = String(units[i]).padStart(2,'0');
       if (el.textContent !== text) el.textContent = text;
     });
-    root.querySelector('.clock').classList.toggle('arrived', seconds === 0);
+    clock.classList.toggle('arrived', seconds === 0);
     const heading = seconds ? 'Until we wed' : Date.now() < target + 64800000 ? 'Our wedding day' : 'Just married';
     if ($('clock-heading').textContent !== heading) $('clock-heading').textContent = heading;
-    if (page === 4 && !document.hidden && (seconds || heading === 'Our wedding day')) {
+    if (screens[page - 1] === clock && !document.hidden && (seconds || heading === 'Our wedding day')) {
       timer = setTimeout(tick, seconds ? 1005 - Date.now()%1000 : 30000);
     }
   }
@@ -56,7 +61,8 @@
   tick();
 
   function refreshControls() {
-    controls.hidden = !page;
+    controls.hidden = !page || screens[page - 1] === journey;
+    controls.classList.toggle('closing-credit', page === screens.length);
     nextLabel.textContent = page === screens.length ? 'Replay' : 'Tap to continue';
     nextIcon.setAttribute('href', page === screens.length ? '#again' : '#arrow');
     $('next').setAttribute('aria-label', page === screens.length ? 'Replay invitation' : 'Next page, ' + names[page+1]);
@@ -64,7 +70,7 @@
   }
 
   function go(to) {
-    if (busy || dialog.open || to < 0 || to === page) return;
+    if (busy || to < 0 || to === page) return;
     const old = page;
     const replay = to > screens.length;
     const keyboard = document.activeElement.matches(':focus-visible');
@@ -78,6 +84,10 @@
       upcoming.inert = false;
       upcoming.classList.add('active');
     }
+    // Decode the next illustration in the background while this page is read.
+    screens[page]?.querySelectorAll('img').forEach(img => {
+      if (img.decode) img.decode().catch(() => {});
+    });
     let delay = 715;
     if (old === 0) {
       root.classList.add('opening');
@@ -111,30 +121,31 @@
       openButton.disabled = page !== 0;
       $('status').textContent = names[page];
       busy = false;
-      if (keyboard) (page ? $('next') : openButton).focus({preventScroll:true});
+      if (keyboard) {
+        const button = upcoming === journey ? journey.querySelector('button') : page ? $('next') : openButton;
+        button.focus({preventScroll:true});
+      }
     }
     if (motion.matches) finish();
     else setTimeout(finish, delay);
   }
 
-  $('hometowns').addEventListener('click',() => { if (!busy) dialog.showModal(); });
-  dialog.addEventListener('click', () => dialog.close());
   document.addEventListener('click', e => {
-    if (e.target.closest('a, #hometowns, dialog') || busy || dialog.open) return;
+    if (e.target.closest('a') || busy) return;
     if (e.target.closest('#back')) go(page - 1);
     else go(page + 1);
   });
   document.addEventListener('keydown', e => {
-    if (e.defaultPrevented || e.metaKey || e.altKey || e.ctrlKey || e.repeat || dialog.open) return;
+    if (e.defaultPrevented || e.metaKey || e.altKey || e.ctrlKey || e.repeat) return;
     if (e.key === 'ArrowLeft') go(page - 1);
     if (e.key === 'ArrowRight' || (['Enter',' '].includes(e.key) && !e.target.closest('a,button'))) {
       e.preventDefault(); go(page + 1);
     }
   });
   // Mobile Safari can skip the synthesized click on text and other non-controls.
-  // Leave links, dialog actions, pinch-zoom and native buttons to the browser.
+  // Leave links, pinch-zoom and native buttons to the browser.
   document.addEventListener('touchstart', e => {
-    pointer = e.touches.length === 1 && !busy && !dialog.open && !e.target.closest('a,button') ? e.touches[0] : null;
+    pointer = e.touches.length === 1 && !busy && !e.target.closest('a,button') ? e.touches[0] : null;
   }, {passive:true});
   document.addEventListener('touchcancel', () => { pointer = null; }, {passive:true});
   document.addEventListener('touchend', e => {
