@@ -3,6 +3,7 @@
   const $ = id => document.getElementById(id);
   const root = $('invitation');
   const entry = $('doors');
+  const gate = entry.querySelector('.gate');
   const openButton = entry.querySelector('.open');
   const screens = Array.from(root.querySelectorAll('.page'));
   const controls = root.querySelector('nav');
@@ -83,8 +84,8 @@
   tick();
 
   function refreshControls() {
-    sound.hidden = !page;
-    controls.hidden = !page || screens[page - 1] === journey;
+    controls.hidden = sound.hidden = !page;
+    controls.classList.toggle('over-painting', screens[page - 1] === journey);
     controls.classList.toggle('closing-credit', page === screens.length);
     nextLabel.textContent = page === screens.length ? 'Replay' : 'Tap to continue';
     nextIcon.setAttribute('href', page === screens.length ? '#again' : '#arrow');
@@ -111,7 +112,6 @@
     screens[page]?.querySelectorAll('img').forEach(img => {
       if (img.decode) img.decode().catch(() => {});
     });
-    let delay = 715;
     if (old === 0) {
       // Mobile browsers need play() in the opening gesture, before any animation delay.
       syncMusic();
@@ -120,7 +120,6 @@
       openButton.disabled = true;
       void entry.offsetWidth;
       entry.classList.add('opened');
-      delay = 2260;
     } else if (!page) {
       syncMusic();
       music.currentTime = 0;
@@ -128,13 +127,20 @@
       entry.classList.add('closing');
       void entry.offsetWidth;
       entry.classList.remove('opened');
-      delay = 1440;
     } else {
       prior.classList.add('outgoing');
       upcoming.classList.add('entering');
     }
     root.dataset.page = String(page);
-    refreshControls();
+    // Change between the centre navigation and the corner credit while faded out.
+    const changingFooter = page && old && (page === screens.length || old === screens.length);
+    if (changingFooter && !motion.matches && controls.animate) {
+      const fade = controls.animate({opacity:[1,0]}, {duration:220, easing:'ease-in'});
+      fade.onfinish = () => {
+        refreshControls();
+        controls.animate({opacity:[0,1]}, {duration:420, easing:'ease-out'});
+      };
+    } else if (page) refreshControls();
     tick();
     function finish() {
       if (prior) {
@@ -146,15 +152,19 @@
       entry.classList.remove('moving','closing');
       root.classList.remove('opening');
       openButton.disabled = page !== 0;
+      if (!page) refreshControls();
       $('status').textContent = names[page];
       busy = false;
       if (keyboard) {
-        const button = upcoming === journey ? journey.querySelector('button') : page ? $('next') : openButton;
+        const button = page ? $('next') : openButton;
         button.focus({preventScroll:true});
       }
     }
-    if (motion.matches) finish();
-    else setTimeout(finish, delay);
+    // Wait for the actual gate or page fade, independent of the frame rate.
+    const surface = !old || !page ? gate : upcoming;
+    const animations = motion.matches || !surface.getAnimations ? [] : surface.getAnimations();
+    if (animations.length) Promise.allSettled(animations.map(a => a.finished)).then(finish);
+    else finish();
   }
 
   document.addEventListener('click', e => {

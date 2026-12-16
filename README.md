@@ -31,7 +31,7 @@ For natural photo color, add `class="photo"` to the corresponding image tag in `
 
 ## Navigation and accessibility
 
-Tap the closed doors to open them. Tap the page or use the bottom controls to continue. Use the left arrow for the previous screen. After the family details, the Cherpulassery and Edappal painting appears automatically on the next tap. Tap the painting to see the wedding celebrations, or swipe right to go back. The circular arrow on the last page replays the invitation. The site supports keyboard arrows and the device’s reduced motion setting.
+Tap the closed doors to open them. Tap the page or use the bottom controls to continue. Use the left arrow for the previous screen. On the Cherpulassery and Edappal painting, tap anywhere or use the translucent “Tap to continue” button to see the wedding celebrations. The circular arrow on the last page replays the invitation. The site supports swipes, keyboard arrows and the device’s reduced motion setting.
 
 Opening the doors starts “Ambalappuzhe (Violin Version)” by Nikhil Neelakandan and Antony Jos. It loops across pages. Use the speaker in the top right to pause or resume the music. Closing the doors rewinds the track and preserves your sound preference.
 
