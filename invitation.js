@@ -1,0 +1,151 @@
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const root = $('invitation');
+  const entry = $('doors');
+  const openButton = entry.querySelector('.open');
+  const screens = Array.from(root.querySelectorAll('.page'));
+  const controls = root.querySelector('nav');
+  const dialog = $('locations');
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const names = ['Open invitation', ...screens.map(s => s.getAttribute('aria-label'))];
+  const nextLabel = $('next').querySelector('span');
+  const nextIcon = $('next').querySelector('use');
+  let page = 0;
+  let busy = false;
+  let pointer;
+
+  // Only a few moving accents, placed away from the portrait and names.
+  function scatter(container, count, petals = false) {
+    for (let i = 0; i < count; i++) {
+      const mote = document.createElement('i');
+      const x = petals ? Math.random() * 17 + (i % 2 ? 82 : 0) : Math.random() * 100;
+      mote.style.setProperty('--x', x + '%');
+      mote.style.setProperty('--s', (Math.random() + 0.45) * (petals ? 1.8 : .6) + 'rem');
+      mote.style.setProperty('--dx', (Math.random() * 12 - 6) + 'rem');
+      mote.style.setProperty('--t', (-Math.random() * 23) + 's');
+      mote.style.setProperty('--d', (Math.random() * 10 + (petals ? 11 : 6)) + 's');
+      container.append(mote);
+    }
+  }
+  scatter(root.querySelector('.dust'), 24);
+  scatter(root.querySelector('.petals'), 10, true);
+  scatter(root.querySelector('.halo'), 13);
+
+  // The explicit offset keeps the countdown correct outside India.
+  const target = Date.parse($('wedding-date').dateTime);
+  const digits = Array.from(root.querySelectorAll('.digits b'));
+  let timer;
+  function tick() {
+    clearTimeout(timer);
+    const seconds = Math.max(0, Math.ceil((target - Date.now()) / 1000));
+    const units = [Math.floor(seconds/86400), Math.floor(seconds/3600)%24, Math.floor(seconds/60)%60, seconds%60];
+    digits.forEach((el, i) => {
+      const text = String(units[i]).padStart(2,'0');
+      if (el.textContent !== text) el.textContent = text;
+    });
+    root.querySelector('.clock').classList.toggle('arrived', seconds === 0);
+    const heading = seconds ? 'Until we wed' : Date.now() < target + 64800000 ? 'Our wedding day' : 'Just married';
+    if ($('clock-heading').textContent !== heading) $('clock-heading').textContent = heading;
+    if (page === 4 && !document.hidden && (seconds || heading === 'Our wedding day')) {
+      timer = setTimeout(tick, seconds ? 1005 - Date.now()%1000 : 30000);
+    }
+  }
+  document.addEventListener('visibilitychange', tick);
+  window.addEventListener('pageshow', tick);
+  tick();
+
+  function refreshControls() {
+    controls.hidden = !page;
+    nextLabel.textContent = page === screens.length ? 'Replay' : 'Tap to continue';
+    nextIcon.setAttribute('href', page === screens.length ? '#again' : '#arrow');
+    $('next').setAttribute('aria-label', page === screens.length ? 'Replay invitation' : 'Next page, ' + names[page+1]);
+    $('back').setAttribute('aria-label', page === 1 ? 'Close the doors' : 'Back to ' + names[page-1]);
+  }
+
+  function go(to) {
+    if (busy || dialog.open || to < 0 || to === page) return;
+    const old = page;
+    const replay = to > screens.length;
+    const keyboard = document.activeElement.matches(':focus-visible');
+    page = replay ? 0 : to;
+    const prior = screens[old-1], upcoming = screens[page-1];
+    busy = true;
+    root.classList.toggle('reverse', page < old);
+    if (prior) prior.inert = true;
+    if (upcoming) {
+      upcoming.hidden = false;
+      upcoming.inert = false;
+      upcoming.classList.add('active');
+    }
+    let delay = 715;
+    if (old === 0) {
+      root.classList.add('opening');
+      entry.classList.add('moving');
+      openButton.disabled = true;
+      void entry.offsetWidth;
+      entry.classList.add('opened');
+      delay = 2260;
+    } else if (!page) {
+      entry.hidden = false;
+      entry.classList.add('closing');
+      void entry.offsetWidth;
+      entry.classList.remove('opened');
+      delay = 1440;
+    } else {
+      prior.classList.add('outgoing');
+      upcoming.classList.add('entering');
+    }
+    root.dataset.page = String(page);
+    refreshControls();
+    tick();
+    function finish() {
+      if (prior) {
+        prior.hidden = prior !== screens[0] || page !== 0;
+        prior.classList.remove('active', 'outgoing');
+      }
+      if (upcoming) upcoming.classList.remove('entering');
+      entry.hidden = page !== 0;
+      entry.classList.remove('moving','closing');
+      root.classList.remove('opening');
+      openButton.disabled = page !== 0;
+      $('status').textContent = names[page];
+      busy = false;
+      if (keyboard) (page ? $('next') : openButton).focus({preventScroll:true});
+    }
+    if (motion.matches) finish();
+    else setTimeout(finish, delay);
+  }
+
+  $('hometowns').addEventListener('click',() => { if (!busy) dialog.showModal(); });
+  dialog.addEventListener('click', () => dialog.close());
+  document.addEventListener('click', e => {
+    if (e.target.closest('a, #hometowns, dialog') || busy || dialog.open) return;
+    if (e.target.closest('#back')) go(page - 1);
+    else go(page + 1);
+  });
+  document.addEventListener('keydown', e => {
+    if (e.defaultPrevented || e.metaKey || e.altKey || e.ctrlKey || e.repeat || dialog.open) return;
+    if (e.key === 'ArrowLeft') go(page - 1);
+    if (e.key === 'ArrowRight' || (['Enter',' '].includes(e.key) && !e.target.closest('a,button'))) {
+      e.preventDefault(); go(page + 1);
+    }
+  });
+  // Mobile Safari can skip the synthesized click on text and other non-controls.
+  // Leave links, dialog actions, pinch-zoom and native buttons to the browser.
+  document.addEventListener('touchstart', e => {
+    pointer = e.touches.length === 1 && !busy && !dialog.open && !e.target.closest('a,button') ? e.touches[0] : null;
+  }, {passive:true});
+  document.addEventListener('touchcancel', () => { pointer = null; }, {passive:true});
+  document.addEventListener('touchend', e => {
+    if (!pointer || e.touches.length) return;
+    const dx = e.changedTouches[0].clientX - pointer.clientX;
+    const dy = e.changedTouches[0].clientY - pointer.clientY;
+    pointer = null;
+    const swipe = Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)*1.5;
+    if (swipe || Math.hypot(dx,dy) < 14) {
+      if (e.cancelable) e.preventDefault();
+      go(page + (swipe && dx > 0 ? -1 : 1));
+    }
+  }, {passive:false});
+})();
