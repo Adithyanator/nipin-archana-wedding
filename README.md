@@ -17,9 +17,9 @@ A mobile wedding invitation for Saturday, 16 January 2027. All seven screens, th
 - The three **View map** links search Google Maps by venue name and address. Check the results. To use exact pins, replace each Google Maps link in `index.html` with the venue's share URL.
 - All information is in `index.html`. If the date or time changes, update the visible text, page metadata, the `datetime` attribute on `#wedding-date` and `nipin-archana.ics`. The timer reads the date directly from the markup. The calendar file uses UTC.
 
-## Add the final venue photos
+## Venue illustrations
 
-Export square WebP photos around 800 × 800 pixels. Replace the files below, keeping the filenames.
+The Wedding Celebrations page uses three oil pastel illustrations based on the supplied venue photos. Both views of Grace Convention Centre informed the reception illustration. Each image is a 724 × 724 WebP with soft edges that blend into the invitation paper.
 
 | Event | File |
 | --- | --- |
@@ -37,6 +37,6 @@ Opening the doors starts “Ambalappuzhe (Violin Version)” by Nikhil Neelakand
 
 ## Artwork and fonts
 
-The event illustrations are placeholders. The hometown painting is a symbolic collage, with reference credits in `assets/hometowns-credits.txt`. The Malayalam title in `assets/makarathil.svg` is a vector drawing traced from the supplied card photograph. The remaining artwork was generated for this invitation using the supplied design and portrait references.
+The hometown painting is a symbolic collage, with reference credits in `assets/hometowns-credits.txt`. The Malayalam title in `assets/makarathil.svg` is a vector drawing traced from the supplied card photograph. The remaining artwork was generated for this invitation using the supplied design, venue and portrait references.
 
 Nupuram, Nupuram Calligraphy, Imperial Script, EB Garamond and Cinzel are bundled locally. The corresponding SIL Open Font License files are included in `fonts/`.
